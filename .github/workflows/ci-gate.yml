@@ -14,9 +14,9 @@ permissions:
 
 jobs:
   # Markdown lint, file size, fmt/init/validate/tflint (`tofu_ci`) and the OSV
-  # differential scan via the org reusable gate. The local `gate` job keeps
-  # the bare `Merge Gate` context this repo's ruleset requires.
-  shared-gate:
+  # differential scan via the org reusable gate, reported as `gate / Merge Gate`.
+  # The `merge-gate` job reports the `Merge Gate` context the ruleset requires.
+  gate:
     permissions:
       contents: read
       pull-requests: read
@@ -40,11 +40,12 @@ jobs:
           - '.terraform.lock.hcl'
           - '.tflint.hcl'
 
-  gate:
+  merge-gate:
     name: Merge Gate
-    needs: [shared-gate]
+    needs: [gate]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
         with:
