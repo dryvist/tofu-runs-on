@@ -27,7 +27,7 @@ jobs:
         # level. The canary's real signal is that the runner spun up at all;
         # the healthcheck.io ping is opt-in monitoring and shouldn't fail the
         # job when the var hasn't been set. To enable, add the var:
-        #   gh variable set HEALTHCHECK_PING_KEY --repo JacobPEvans/terraform-runs-on
+        #   gh variable set HEALTHCHECK_PING_KEY --repo jpe-opentofu/tf-runs-on
         if: vars.HEALTHCHECK_PING_KEY != ''
         env:
           # PING_KEY is the project-level identifier and is sensitive — stored

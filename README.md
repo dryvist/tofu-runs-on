@@ -85,7 +85,7 @@ RunsOn instead of GitHub-hosted compute.
 ```bash
 # Clone with bare repo + worktree convention
 cd ~/git
-git clone --bare https://github.com/JacobPEvans/terraform-runs-on.git terraform-runs-on/.git
+git clone --bare https://github.com/jpe-opentofu/tf-runs-on.git terraform-runs-on/.git
 cd terraform-runs-on
 git worktree add main main
 
