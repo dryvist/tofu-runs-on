@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.9](https://github.com/dryvist/tofu-runs-on/compare/v3.2.8...v3.2.9) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** match the provider lock file to the module versions ([#206](https://github.com/dryvist/tofu-runs-on/issues/206)) ([87ff720](https://github.com/dryvist/tofu-runs-on/commit/87ff720da6b40532fff0dc777c9df461d2a0b966))
+
 ## [3.2.8](https://github.com/dryvist/tofu-runs-on/compare/v3.2.7...v3.2.8) (2026-10-23)
 
 
