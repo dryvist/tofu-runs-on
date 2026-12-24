@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.0](https://github.com/dryvist/tofu-runs-on/compare/v3.2.9...v3.3.0) (2026-12-24)
+
+
+### Features
+
+* **ci:** call the shared agent workflows at v4 ([#208](https://github.com/dryvist/tofu-runs-on/issues/208)) ([0b6498d](https://github.com/dryvist/tofu-runs-on/commit/0b6498d6356516102872d69bc17aa288440fd715))
+
 ## [3.2.9](https://github.com/dryvist/tofu-runs-on/compare/v3.2.8...v3.2.9) (2026-12-23)
 
 
