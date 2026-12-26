@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.0](https://github.com/dryvist/tofu-runs-on/compare/v3.3.0...v3.4.0) (2026-12-26)
+
+
+### Features
+
+* **nix:** take the release from the shared pins ([#211](https://github.com/dryvist/tofu-runs-on/issues/211)) ([eb59100](https://github.com/dryvist/tofu-runs-on/commit/eb591007b1c56a225b9ccd1a49c391f0f0494588))
+
 ## [3.3.0](https://github.com/dryvist/tofu-runs-on/compare/v3.2.9...v3.3.0) (2026-12-24)
 
 
