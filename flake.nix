@@ -22,7 +22,8 @@
   description = "Self-hosted RunsOn runner infrastructure (AWS Terraform).";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-25.11-darwin";
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
+    nixpkgs.follows = "pins/nixpkgs";
     flake-parts.url = "github:hercules-ci/flake-parts";
     nix-devenv = {
       url = "github:dryvist/nix-devenv?ref=v0";
