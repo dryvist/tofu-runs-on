@@ -49,9 +49,9 @@ variable "otel_exporter_headers" {
 }
 
 variable "monthly_budget_usd" {
-  description = "Monthly AWS Budget alarm threshold in USD for the RunsOn cost-filter set in budget.tf. Default 20 covers the v3 baseline (control plane + EC2 spot + CloudWatch) plus the managed WAF when enable_waf=true. Drop to ~$10 if you set enable_waf=false."
+  description = "Monthly AWS Budget alarm threshold in USD for the RunsOn cost-filter set in budget.tf. Covers standby; raise it before the control plane runs all month."
   type        = number
-  default     = 20.0
+  default     = 5.0
 }
 
 variable "app_size" {
@@ -71,16 +71,22 @@ variable "app_budget_daily_usd" {
   default     = 5
 }
 
-variable "enable_waf" {
-  description = "Attach the RunsOn-managed Web ACL to the v3 API Gateway ingress (one WAFv2 ACL + 3 rules — restricts /github/webhooks to GitHub's published IP ranges and tightens the public ingress posture). Default true. Adds AWS WAFv2 charges to the bill; flip to false if cost outweighs the hardening on this stack."
+variable "standby" {
+  description = "Scale the control plane to zero. Set false to let RunsOn start runners as the fallback for our own and GitHub's."
   type        = bool
   default     = true
 }
 
-variable "enable_admin_routes" {
-  description = "Expose the public setup and admin routes on the v3 ingress. Keep true during initial bootstrap so the GitHub App can be registered. Flip to false once setup is complete to close the public admin surface."
+variable "enable_waf" {
+  description = "Attach the RunsOn-managed Web ACL to the v3 API Gateway ingress (one WAFv2 ACL + 3 rules — restricts /github/webhooks to GitHub's published IP ranges and tightens the public ingress posture). Adds AWS WAFv2 charges to the bill. Webhooks are verified by their signature either way."
   type        = bool
-  default     = true
+  default     = false
+}
+
+variable "enable_admin_routes" {
+  description = "Expose the public setup and admin routes on the v3 ingress. Set true only while the GitHub App is being registered."
+  type        = bool
+  default     = false
 }
 
 variable "enable_bedrock" {

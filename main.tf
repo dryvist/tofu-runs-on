@@ -14,6 +14,10 @@ module "runs_on" {
   app_size             = var.app_size
   app_budget_daily_usd = var.app_budget_daily_usd
 
+  # Standby: the control plane is scaled to zero and picks up no jobs.
+  maintenance_mode         = var.standby
+  enable_default_dashboard = false
+
   # v3 ingress hardening — managed WAF + admin-route gating
   enable_waf          = var.enable_waf
   enable_admin_routes = var.enable_admin_routes
@@ -22,7 +26,7 @@ module "runs_on" {
   enable_bedrock = var.enable_bedrock
 
   # Non-default overrides
-  logger_level        = "debug"
+  logger_level        = "info"
   log_retention_days  = 30
   cost_allocation_tag = "runs-on"
   tags                = local.common_tags

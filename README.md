@@ -32,17 +32,21 @@ Cribl.Cloud Free (observability, $0/month)
 
 ## Cost
 
-| Component                                          | Monthly     |
-| -------------------------------------------------- | ----------- |
-| Control plane (ECS/Fargate + Lambda + API Gateway) | ~$3-5       |
-| EC2 spot                                           | ~$1-4       |
-| CloudWatch (30d)                                   | ~$0.50      |
-| WAFv2 (when `enable_waf = true`, default)          | ~$8         |
-| **Total**                                          | **~$13-18** |
+RunsOn is on standby by default: `standby = true` scales the control plane to
+zero, so no runner starts and no compute is billed.
 
-Budget alarm defaults to $20/month with alerts at 50%, 80%, 100%. Set
-`enable_waf = false` to drop ~$8/month from the bill and `monthly_budget_usd`
-back to ~$10 if you want the previous spend envelope.
+| Component                                          | Standby | Running |
+| -------------------------------------------------- | ------- | ------- |
+| Control plane (ECS/Fargate, public address)        | $0      | ~$11    |
+| API Gateway, queues, tables, secrets, logs         | ~$1     | ~$2-9   |
+| EC2 spot                                           | $0      | per job |
+| WAFv2 (when `enable_waf = true`)                   | ~$9     | ~$9     |
+
+API Gateway and the queues bill per webhook. Install the GitHub App only on
+repositories that use RunsOn, and suspend it during standby.
+
+The budget alarm defaults to $5/month with alerts at 50%, 80%, 100%. Set
+`standby = false` and raise `monthly_budget_usd` to use RunsOn as the fallback.
 
 ## Usage
 
@@ -101,11 +105,8 @@ tofu apply
 
 ### Post-setup hardening
 
-Once the initial Terrakube apply completes and the GitHub App is registered through the
-ingress URL, set `enable_admin_routes = false` (in `terraform.tfvars` or via
-the matching OpenBao-backed workspace variable) and re-apply. This closes the public
-`/admin` and `/setup` routes; the runners and webhook path keep working. The
-managed WAF (`enable_waf`) is already attached by default.
+The public `/admin` and `/setup` routes are closed by default. Set
+`enable_admin_routes = true` only while the GitHub App is being registered.
 
 ### Optional: Bedrock model access from CI
 
