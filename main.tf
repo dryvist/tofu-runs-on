@@ -19,7 +19,8 @@ module "runs_on" {
   enable_default_dashboard = false
 
   # v3 ingress hardening — managed WAF + admin-route gating
-  enable_waf          = var.enable_waf
+  # In standby nothing reads the webhooks, so the ACL is attached only while running.
+  enable_waf          = var.enable_waf && !var.standby
   enable_admin_routes = var.enable_admin_routes
 
   # v3 optional runner capability — Bedrock model access from CI

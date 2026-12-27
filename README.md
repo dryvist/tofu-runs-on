@@ -40,7 +40,7 @@ zero, so no runner starts and no compute is billed.
 | Control plane (ECS/Fargate, public address)        | $0      | ~$11    |
 | API Gateway, queues, tables, secrets, logs         | ~$1     | ~$2-9   |
 | EC2 spot                                           | $0      | per job |
-| WAFv2 (when `enable_waf = true`)                   | ~$9     | ~$9     |
+| WAFv2 (when `enable_waf = true`, default)          | $0      | ~$9     |
 
 API Gateway and the queues bill per webhook. Install the GitHub App only on
 repositories that use RunsOn, and suspend it during standby.

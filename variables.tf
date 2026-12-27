@@ -78,9 +78,9 @@ variable "standby" {
 }
 
 variable "enable_waf" {
-  description = "Attach the RunsOn-managed Web ACL to the v3 API Gateway ingress (one WAFv2 ACL + 3 rules — restricts /github/webhooks to GitHub's published IP ranges and tightens the public ingress posture). Adds AWS WAFv2 charges to the bill. Webhooks are verified by their signature either way."
+  description = "Attach the RunsOn-managed Web ACL to the v3 API Gateway ingress (one WAFv2 ACL + 3 rules — restricts /github/webhooks to GitHub's published IP ranges and tightens the public ingress posture). Attached only while standby is false. Adds AWS WAFv2 charges to the bill."
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "enable_admin_routes" {
