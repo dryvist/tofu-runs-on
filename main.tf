@@ -40,8 +40,9 @@ module "runs_on" {
   alert_slack_webhook_url = var.alert_slack_webhook_url
 }
 
-# In standby nothing reads the webhooks: API Gateway answers every request to
-# the public webhook route with 429, before the Lambda function and the queue.
+# In standby nothing reads the webhooks: API Gateway answers all but about one
+# request per 100 seconds with 429, before the Lambda function and the queue.
+# The provider drops a limit of 0, so these are the smallest values that hold.
 resource "aws_api_gateway_method_settings" "webhooks_closed" {
   count       = var.standby ? 1 : 0
   rest_api_id = regex("^https://([^.]+)", module.runs_on.ingress.url)[0]
@@ -51,7 +52,7 @@ resource "aws_api_gateway_method_settings" "webhooks_closed" {
   settings {
     logging_level          = "OFF"
     metrics_enabled        = true
-    throttling_rate_limit  = 0
-    throttling_burst_limit = 0
+    throttling_rate_limit  = 0.01
+    throttling_burst_limit = 1
   }
 }
