@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.0](https://github.com/dryvist/tofu-runs-on/compare/v3.4.0...v3.5.0) (2026-12-27)
+
+
+### Features
+
+* **iac:** keep RunsOn on standby by default ([#213](https://github.com/dryvist/tofu-runs-on/issues/213)) ([02b5ac3](https://github.com/dryvist/tofu-runs-on/commit/02b5ac37ee25ede384c70cee29bef789acdae1ab))
+
 ## [3.4.0](https://github.com/dryvist/tofu-runs-on/compare/v3.3.0...v3.4.0) (2026-12-26)
 
 
