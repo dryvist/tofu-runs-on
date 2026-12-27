@@ -42,8 +42,9 @@ zero, so no runner starts and no compute is billed.
 | EC2 spot                                           | $0      | per job |
 | WAFv2 (when `enable_waf = true`, default)          | $0      | ~$9     |
 
-API Gateway and the queues bill per webhook. Install the GitHub App only on
-repositories that use RunsOn, and suspend it during standby.
+During standby API Gateway answers every webhook with 429, so nothing reaches the
+Lambda function or the queues. While RunsOn is running they bill per webhook:
+install the GitHub App only on repositories that use it.
 
 The budget alarm defaults to $5/month with alerts at 50%, 80%, 100%. Set
 `standby = false` and raise `monthly_budget_usd` to use RunsOn as the fallback.

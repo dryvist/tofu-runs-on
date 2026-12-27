@@ -19,7 +19,7 @@ module "runs_on" {
   enable_default_dashboard = false
 
   # v3 ingress hardening — managed WAF + admin-route gating
-  # In standby nothing reads the webhooks, so the ACL is attached only while running.
+  # In standby webhooks_closed blocks the webhook route, so the ACL is attached only while running.
   enable_waf          = var.enable_waf && !var.standby
   enable_admin_routes = var.enable_admin_routes
 
@@ -38,4 +38,20 @@ module "runs_on" {
 
   # Alert routing — email is always set, Slack webhook is optional
   alert_slack_webhook_url = var.alert_slack_webhook_url
+}
+
+# In standby nothing reads the webhooks: API Gateway answers every request to
+# the public webhook route with 429, before the Lambda function and the queue.
+resource "aws_api_gateway_method_settings" "webhooks_closed" {
+  count       = var.standby ? 1 : 0
+  rest_api_id = regex("^https://([^.]+)", module.runs_on.ingress.url)[0]
+  stage_name  = "prod"
+  method_path = "github/webhooks/POST"
+
+  settings {
+    logging_level          = "OFF"
+    metrics_enabled        = true
+    throttling_rate_limit  = 0
+    throttling_burst_limit = 0
+  }
 }
