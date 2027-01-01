@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.2](https://github.com/dryvist/tofu-runs-on/compare/v3.5.1...v3.5.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **iac:** keep the log group of the former setup function ([#218](https://github.com/dryvist/tofu-runs-on/issues/218)) ([3716ac4](https://github.com/dryvist/tofu-runs-on/commit/3716ac4746e2cd0d7b6b3e7416a3b98caf94427d))
+
 ## [3.5.1](https://github.com/dryvist/tofu-runs-on/compare/v3.5.0...v3.5.1) (2026-12-27)
 
 
