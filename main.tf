@@ -56,3 +56,13 @@ resource "aws_api_gateway_method_settings" "webhooks_closed" {
     throttling_burst_limit = 1
   }
 }
+
+# The module no longer has a GitHub Apps setup function. Its log group stays in
+# the account, because logs are kept.
+removed {
+  from = module.runs_on.module.control_plane.aws_cloudwatch_log_group.github_apps_setup_lambda
+
+  lifecycle {
+    destroy = false
+  }
+}
